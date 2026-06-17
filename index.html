@@ -369,19 +369,21 @@
           </div>
         </div>
 
-        <form class="contact-form glass-card" id="contactForm">
+        <form action="https://formsubmit.co/shreyakuila16@gmail.com" method="POST" class="contact-form glass-card" id="contactForm">
           <h3>Send a Message ✉️</h3>
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
           <div class="form-group">
             <label for="senderName">Your Name</label>
-            <input type="text" id="senderName" placeholder="Enter your name" autocomplete="name" />
+            <input type="text" id="senderName" name="name" placeholder="Enter your name" autocomplete="name" required />
           </div>
           <div class="form-group">
             <label for="senderEmail">Your Email</label>
-            <input type="email" id="senderEmail" placeholder="Enter your email" autocomplete="email" />
+            <input type="email" id="senderEmail" name="email" placeholder="Enter your email" autocomplete="email" required />
           </div>
           <div class="form-group">
             <label for="senderMessage">Message</label>
-            <textarea id="senderMessage" rows="4" placeholder="Write your message here..."></textarea>
+            <textarea id="senderMessage" name="message" rows="4" placeholder="Write your message here..." required></textarea>
           </div>
           <button type="submit" class="btn-primary full-width" id="btn-send-message">
             <span>🚀</span> Send Message

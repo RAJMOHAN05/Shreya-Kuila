@@ -165,15 +165,42 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const btn = document.getElementById('btn-send-message');
     const originalText = btn.innerHTML;
-    btn.innerHTML = '<span>✅</span> Message Sent!';
-    btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+    
+    btn.innerHTML = '<span>⏳</span> Sending...';
     btn.disabled = true;
-    setTimeout(() => {
-      btn.innerHTML = originalText;
-      btn.style.background = '';
-      btn.disabled = false;
-      contactForm.reset();
-    }, 3000);
+
+    const formData = new FormData(contactForm);
+
+    fetch(contactForm.action, {
+      method: 'POST',
+      body: formData,
+      headers: {
+          'Accept': 'application/json'
+      }
+    })
+    .then(response => {
+      if (response.ok) {
+        btn.innerHTML = '<span>✅</span> Message Sent!';
+        btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.style.background = '';
+          btn.disabled = false;
+          contactForm.reset();
+        }, 3000);
+      } else {
+        throw new Error('Network response was not ok');
+      }
+    })
+    .catch(error => {
+      btn.innerHTML = '<span>❌</span> Error! Try Again';
+      btn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 3000);
+    });
   });
 
   // ---- Timeline Items Animation ----
